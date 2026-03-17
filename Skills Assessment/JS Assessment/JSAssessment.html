@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="en">
+
+<head>
+
+	<meta charset="utf-8" />
+
+	<title>Form Example</title>
+
+	<style>
+		body {
+			background-color: #ccc;
+		}
+
+		#content {
+			margin: 30px;
+			background-color: #fff;
+			padding: 20px 15px;
+			border: 1px solid #999;
+		}
+
+		#errorSummary {
+			display: none;
+			margin: 12px 0 14px;
+			padding: 10px 12px;
+			border: 1px solid #c33;
+			background: #ffe9e9;
+			color: #900;
+		}
+
+		.field-error {
+			display: none;
+			margin-left: 8px;
+			color: #900;
+			font-size: 12px;
+		}
+
+		.input-error {
+			border: 1px solid #c33;
+			outline: none;
+		}
+	</style>
+</head>
+
+<body>
+	<div id="content">
+		<h1>Welcome to the jQuery assessment</h1>
+		<p> We use jQuery to validate that form fields have been filed in. We also use it to “replace” a text field with
+			a drop down of pre-defined choices. </p>
+		<p>For this assessment, add jQuery to validate that the first 2 questions have answers when the submit button is
+			pressed. If not, provide an error message.</p>
+		<p>In addition, please use jQuery to “replace” the input box on question 3 with a drop down containing these 4
+			possible answers:
+		<ul>
+			<li>Star Wars</li>
+			<li>Lord of the Rings</li>
+			<li>Harry Potter</li>
+			<li>Hunger Games</li>
+		</ul>
+		</p>
+
+		<h2>These are a few of my favorite things....</h2>
+		<form action="thankYou.html" method="get">
+			<div id="errorSummary">Please fix the errors below.</div>
+			Favorite Song: <input type="text" id="question1" name="question1"> <span class="field-error"
+				id="question1-error"></span><br /><br />
+			Favorite Color: <input type="text" id="question2" name="question2"> <span class="field-error"
+				id="question2-error"></span><br /><br />
+			Favorite Movie: <input type="text" id="question3" name="question3"><br /><br />
+			Favorite Food: <input type="text" id="question4" name="question4"><br /><br />
+			<input type="submit" value="Submit">
+		</form>
+	</div>
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+	<script>
+		$(function () {
+			// Replace Question 3 input with a dropdown
+			var $movieField = $('#question3');
+			if ($movieField.length) {
+				var movieOptions = ['Star Wars', 'Lord of the Rings', 'Harry Potter', 'Hunger Games'];
+				var $select = $('<select>', { id: 'question3', name: 'question3' });
+				$select.append($('<option>', { value: '', text: 'Select a movie' }));
+				$.each(movieOptions, function (_, label) {
+					$select.append($('<option>', { value: label, text: label }));
+				});
+				$movieField.replaceWith($select);
+			}
+
+			$('form').on('submit', function (e) {
+				var hasError = false;
+
+				$('#errorSummary').hide().text('');
+				$('.field-error').hide().text('');
+				$('.input-error').removeClass('input-error');
+
+				function requireField(fieldId, label) {
+					var $field = $('#' + fieldId);
+					var value = ($field.val() || '').trim();
+					if (!value) {
+						hasError = true;
+						$field.addClass('input-error');
+						$('#' + fieldId + '-error').text(label + ' is required.').show();
+					}
+				}
+
+				requireField('question1', 'Favorite Song');
+				requireField('question2', 'Favorite Color');
+
+				if (hasError) {
+					e.preventDefault();
+					$('#errorSummary').text('Please fill in the required fields highlighted below.').show();
+				}
+			});
+		});
+	</script>
+</body>
+
+</html>

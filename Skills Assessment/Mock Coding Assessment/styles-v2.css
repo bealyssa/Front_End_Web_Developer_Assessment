@@ -1,0 +1,382 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    color: #333;
+    line-height: 1.6;
+    background-color: #fff;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 5px;
+}
+
+.page {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    background-color: #fff;
+    min-height: 100vh;
+    padding-bottom: 1px;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Alegreya', serif;
+    font-weight: 700;
+}
+
+.featured-item:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.hero-icon {
+    filter: brightness(0) invert(1);
+}
+
+.footer-links a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: #E8D5A8;
+    text-decoration: none;
+}
+
+/* Dropdown behavior (Superfish) */
+.nav-menu.sf-menu li {
+    position: relative;
+}
+
+.nav-menu.sf-menu ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-top: 3px solid #ECCB7D;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    list-style: none;
+    min-width: 180px;
+    z-index: 1000;
+    margin-top: 12px;
+    padding: 0;
+}
+
+.nav-menu.sf-menu li:hover>ul,
+.nav-menu.sf-menu li.sfHover>ul {
+    display: block;
+}
+
+.nav-menu.sf-menu ul li {
+    padding: 0;
+}
+
+.nav-menu.sf-menu ul a {
+    display: block;
+    padding: 12px 20px;
+    color: #333;
+    font-weight: 400;
+    font-size: 13px;
+    text-transform: capitalize;
+    letter-spacing: 0;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s ease;
+}
+
+.nav-menu.sf-menu ul a:hover {
+    background-color: #f5f5f5;
+    color: #2c5aa0;
+    text-decoration: underline;
+}
+
+/* Mobile nav toggle button (hidden on desktop) */
+.nav-toggle {
+    display: none;
+}
+
+/* Responsive (small screens only)
+   Note: many layout styles are inline in the HTML, so we use `!important` here
+   ONLY inside media queries to override them without impacting large screens. */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .nav-right {
+        gap: 20px !important;
+    }
+
+    .hero-panel {
+        width: calc(100% - 32px) !important;
+        max-width: 860px;
+        padding: 64px 22px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 38px;
+        padding: 0 12px;
+        border: 1px solid #c9c9c9;
+        border-radius: 3px;
+        background: #fff;
+        color: #333;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        align-self: center;
+        white-space: nowrap;
+    }
+
+    /* Collapse menu by default, show when `.navbar.nav-open` is set */
+    .nav-menu.sf-menu {
+        display: none !important;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0 !important;
+        width: 100%;
+        border-top: 1px solid #e7e7e7;
+        padding-top: 8px !important;
+        margin-top: 6px !important;
+    }
+
+    .navbar.nav-open .nav-menu.sf-menu {
+        display: flex !important;
+    }
+
+    .nav-menu.sf-menu>li {
+        display: block !important;
+    }
+
+    .nav-menu.sf-menu>li>a {
+        padding: 10px 12px !important;
+        width: 100%;
+        justify-content: space-between;
+        font-size: 13px !important;
+    }
+
+    /* Mobile dropdown: make submenu flow in the document (no absolute positioning) */
+    .nav-menu.sf-menu ul {
+        position: static;
+        box-shadow: none;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        margin-top: 0;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .nav-menu.sf-menu li:hover>ul,
+    .nav-menu.sf-menu li.sfHover>ul {
+        display: none;
+    }
+
+    .nav-menu.sf-menu li.is-subopen>ul {
+        display: block;
+    }
+
+    .nav-menu.sf-menu ul a {
+        padding: 10px 18px;
+        font-size: 13px;
+    }
+
+    .top-bar {
+        font-size: 13px !important;
+    }
+
+    .top-bar-inner {
+        flex-direction: column;
+        justify-content: center !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+    }
+
+    .top-bar-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px !important;
+        text-align: center;
+    }
+
+    .top-bar-cartbox {
+        align-self: center;
+        width: max-content;
+        max-width: 100%;
+    }
+
+    .nav-content {
+        flex-direction: column;
+        align-items: center !important;
+        gap: 14px !important;
+    }
+
+    .nav-right {
+        flex-direction: column;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 14px !important;
+        width: 100%;
+    }
+
+    .search-bar {
+        width: 100% !important;
+        max-width: 420px;
+        align-self: center !important;
+    }
+
+    .search-input {
+        width: 100% !important;
+    }
+
+    .hero-banner {
+        height: auto !important;
+        padding: 34px 0;
+    }
+
+    .hero-panel {
+        width: calc(100% - 28px) !important;
+        padding: 52px 18px !important;
+    }
+
+    .hero-icons img {
+        width: 210px !important;
+        height: auto !important;
+    }
+
+    .hero-panel h1 {
+        font-size: 36px !important;
+        line-height: 1.05 !important;
+    }
+
+    .hero-panel h1 span {
+        font-size: 24px !important;
+    }
+
+    .category-cards {
+        flex-direction: column;
+        align-items: center;
+        gap: 18px !important;
+    }
+
+    .category-card {
+        width: 100%;
+        max-width: 520px !important;
+    }
+
+    .featured-items {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 18px !important;
+    }
+
+    /* Slightly smaller section headings and nicer side padding */
+    .welcome-section,
+    .category-cards,
+    .featured-section {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .welcome-section h1 {
+        font-size: 32px !important;
+    }
+
+    .welcome-section p {
+        font-size: 15px !important;
+        line-height: 1.65 !important;
+    }
+
+    .featured-section h2 {
+        font-size: 32px !important;
+    }
+
+    .category-card-title {
+        font-size: 20px !important;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 10px;
+        text-align: center;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .footer-links {
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 12px !important;
+    }
+
+    .footer-links a {
+        font-size: 13px;
+    }
+
+    .footer-copy {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 520px) {
+    .nav-toggle {
+        height: 36px;
+        font-size: 13px;
+    }
+
+    .top-bar {
+        font-size: 12px !important;
+    }
+
+    .footer-links a,
+    .footer-copy {
+        font-size: 12px;
+    }
+
+    .hero-icons img {
+        width: 170px !important;
+    }
+
+    .hero-panel {
+        padding: 44px 14px !important;
+    }
+
+    .hero-panel h1 {
+        font-size: 30px !important;
+    }
+
+    .hero-panel h1 span {
+        font-size: 21px !important;
+    }
+
+    .welcome-section h1,
+    .featured-section h2 {
+        font-size: 28px !important;
+    }
+
+    .category-card-title {
+        font-size: 18px !important;
+    }
+
+    .featured-items {
+        grid-template-columns: 1fr !important;
+    }
+
+    .featured-item {
+        height: 200px !important;
+    }
+}

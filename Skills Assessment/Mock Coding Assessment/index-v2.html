@@ -1,0 +1,234 @@
+<!DOCTYPE HTML>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maine Community Bank Employee Store</title>
+    <link rel="stylesheet" href="styles-v2.css">
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700&family=Roboto:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="page">
+        <!-- Top Bar -->
+        <div class="top-bar"
+            style="background-color: #ECCB7D; padding-top: 10px; padding-bottom: 10px; font-size: 14px; font-family: 'Roboto', sans-serif;">
+            <div class="container top-bar-inner"
+                style="display: flex; justify-content: flex-end; align-items: center; gap: 50px;">
+                <div class="top-bar-links"
+                    style="display: flex; align-items: center; gap: 30px; color: #333; font-weight: 500;">
+                    <span>Welcome User!</span>
+                    <a href="#" style="color: #333; font-weight: 500;">Log Out</a>
+                    <a href="#" style="color: #333; font-weight: 500;">My Account</a>
+                    <a href="#" style="color: #333; font-weight: 500;">Order History</a>
+                    <a href="#" style="color: #333; font-weight: 500;">Wish List</a>
+                </div>
+                <div class="top-bar-cartbox"
+                    style="display: inline-flex; align-items: center; gap: 15px; padding-right: 25px; padding-left: 25px; padding-top: 5px; padding-bottom: 5px; background-color: rgba(255, 255, 255, 0.75); border: 1px solid rgba(0, 0, 0, 0.15); border-radius: 2px; color: #333; font-weight: 700;">
+                    <span class="top-cart" style="display: inline-flex; align-items: center; gap: 6px;">
+                        <img src="Assets/Icons/shopping_cart.png" alt="Cart" class="top-cart-icon"
+                            style="width: 14px; height: 14px; display: block;">
+                        <span style="font-weight: 500;">Items: <span style="font-weight: 500;"
+                                class="item-count">0</span></span>
+                    </span>
+                    <span style="font-weight: 500;" class="total-price">Total: $0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Bar -->
+        <nav class="navbar" style="background-color: #fff; padding: 12px 0; border-bottom: 1px solid #ddd;">
+            <div class="container nav-content"
+                style="display: flex; justify-content: space-between; align-items: stretch; gap: 18px;">
+                <div class="nav-logo" style="flex: 0 0 auto;">
+                    <div class="logo-section"
+                        style="display: flex; align-items: center; gap: 15px; padding-top: 2px; padding-bottom: 2px;">
+                        <img src="Assets/Art-Images/MCBF-logo.svg" alt="Maine Community Bank Logo" class="logo"
+                            style="height: 60px; width: auto;">
+                    </div>
+                </div>
+                <button class="nav-toggle" type="button" aria-controls="main-menu" aria-expanded="false">Menu</button>
+                <div class="nav-right"
+                    style="flex: 1; display: flex; justify-content: flex-end; align-items: stretch; gap: 50px;">
+                    <ul class="nav-menu sf-menu" id="main-menu"
+                        style="display: flex; list-style: none; gap: 30px; flex: 0 0 auto; justify-content: flex-start; align-items: stretch; padding: 0; margin: 0;">
+                        <li style="display: flex; align-items: stretch;">
+                            <a href="#" class="dropdown-toggle"
+                                style="display: flex; align-items: center; gap: 6px; padding: 0; color: #333; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; text-decoration: none;">CATEGORIES
+                                <img class="nav-arrow" src="Assets/Icons/arrow.png" alt=""
+                                    style="width: 12px; height: 8px; display: block; opacity: 0.8;"></a>
+                            <ul>
+                                <li><a href="#">Ladies'</a></li>
+                                <li><a href="#">Men's</a></li>
+                                <li><a href="#">Dress Shirts</a></li>
+                                <li><a href="#">Outerwear</a></li>
+                                <li><a href="#">Polos</a></li>
+                                <li><a href="#">View All</a></li>
+                            </ul>
+                        </li>
+                        <li style="display: flex; align-items: stretch;"><a href="#"
+                                style="display: flex; align-items: center; color: #333; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; text-decoration: none;">FAQs</a>
+                        </li>
+                        <li style="display: flex; align-items: stretch;"><a href="#"
+                                style="display: flex; align-items: center; color: #333; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; text-decoration: none;">CONTACT
+                                US</a></li>
+                    </ul>
+                    <div class="search-bar"
+                        style="display: flex; align-items: center; gap: 0; border: 1px solid #c9c9c9; border-radius: 3px; overflow: hidden; background-color: #fff; align-self: center;">
+                        <button class="search-btn"
+                            style="background-color: #fff; border: none; padding-top: 8px; padding-bottom: 8px; padding-right: 3px; padding-left: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                            <img src="Assets/Icons/search.png" alt="Search" style="height: 16px; width: 16px;">
+                        </button>
+                        <input type="text" placeholder="Search Products" class="search-input"
+                            style="border: none; padding: 6px 8px; font-size: 14px; width: 170px; outline: none;">
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Banner -->
+        <section class="hero-banner"
+            style="background-image: url('Assets/Art-Images/spot-background.jpg'); width: 100%; height: 730px; background-size: cover; background-position: center 65%; display: flex; align-items: center; justify-content: center; position: relative; margin-bottom: 28px;">
+            <div class="hero-panel"
+                style="width: 1100px; padding: 85px 38px; border-radius: 80px 0 80px 0; background-color: rgba(36, 53, 71, 0.80); text-align: center; color: #fff;">
+                <div class="hero-icons" style="display: flex; justify-content: center; gap: 20px; margin-bottom: 26px;">
+                    <img src="Assets/Art-Images/spot-logomark.svg" style="width: 280px; height: auto;" alt="Spot"
+                        class="hero-icon">
+
+                </div>
+                <h1 style="font-size: 50px; line-height: .95; text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);">MAINE
+                    COMMUNITY BANK<br><span style="display: inline-block; font-size: 34px; line-height: .95;">EMPLOYEE
+                        STORE</span></h1>
+            </div>
+        </section>
+
+        <!-- Welcome Section -->
+        <section class="welcome-section"
+            style="margin-top: 20px; max-width: 670px; margin-left: auto; margin-right: auto; margin-bottom: 34px; padding: 0 5px; text-align: center;">
+            <h1 style="font-size: 40px; font-weight: 900; color: #2F3848;">Welcome</h1>
+            <p style="font-size: 16.5px; line-height: 1.75; color: #363435; font-weight: 500;">The Maine Community Bank
+                Employee Store allows you to order from a collection of branded uniforms chosen
+                especially for Maine Community bank. Simply select a category above to begin shopping. If you have a
+                question about your order or need additional information, please contact our dedicated customer service
+                team at <a href="#" style="color: #2c5aa0; text-decoration: underline;">1-855-516-1358</a>.
+                Representatives are available Monday
+                through Friday from 8:00 a.m. - 8:00 p.m. EST.</p>
+        </section>
+
+        <!-- Category Cards -->
+        <section class="category-cards"
+            style="display: flex; gap: 40px; max-width: 1000px; margin: 28px auto 40px; padding: 0 5px; justify-content: center;">
+            <a class="category-card category-card--mens" href="#"
+                style="flex: 1; max-width: 495px; height: 240px; position: relative; overflow: hidden; border-radius: 60px 0 60px 0; background-image: url('Assets/Banners/banner1-bg.png'); background-size: cover; background-repeat: no-repeat; background-position: left center; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); text-decoration: none;"><span
+                    class="category-card-title"
+                    style="position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-family: 'Roboto', sans-serif; font-size: 22px; font-weight: 700; color: #fff; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);">Men's
+                    Apparel</span></a>
+            <a class="category-card category-card--ladies" href="#"
+                style="flex: 1; max-width: 495px; height: 240px; position: relative; overflow: hidden; border-radius: 60px 0 60px 0; background-image: url('Assets/Banners/banner2-bg.png'); background-size: cover; background-repeat: no-repeat; background-position: right center; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); text-decoration: none;"><span
+                    class="category-card-title"
+                    style="position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-family: 'Roboto', sans-serif; font-size: 22px; font-weight: 700; color: #fff; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);">Ladies'
+                    Apparel</span></a>
+        </section>
+
+        <!-- Featured Items Section -->
+        <section class="featured-section" style="max-width: 1200px; margin: 60px auto; padding: 0 5px;">
+            <h2 style="font-size: 40px; text-align: center; margin-bottom: 10px; color: #333;">Featured Items</h2>
+            <div class="featured-items"
+                style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 980px; margin: 0 auto;">
+                <div class="featured-item"
+                    style="background-color: #fff; overflow: hidden; border: 1px solid #e7e7e7; border-radius: 20px 0 20px 0; height: 220px; display: flex; align-items: center; justify-content: center; transition: box-shadow 0.3s ease;">
+                    <img src="Assets/Featured/item1-img.jpg" alt="Featured Item 1"
+                        style="width: 70%; height: 70%; object-fit: contain; display: block;">
+                </div>
+                <div class="featured-item"
+                    style="background-color: #fff; overflow: hidden; border: 1px solid #e7e7e7; border-radius: 20px 0 20px 0; height: 220px; display: flex; align-items: center; justify-content: center; transition: box-shadow 0.3s ease;">
+                    <img src="Assets/Featured/item2-img.jpg" alt="Featured Item 2"
+                        style="width: 70%; height: 70%; object-fit: contain; display: block;">
+                </div>
+                <div class="featured-item"
+                    style="background-color: #fff; overflow: hidden; border: 1px solid #e7e7e7; border-radius: 20px 0 20px 0; height: 220px; display: flex; align-items: center; justify-content: center; transition: box-shadow 0.3s ease;">
+                    <img src="Assets/Featured/item3-img.jpg" alt="Featured Item 3"
+                        style="width: 70%; height: 70%; object-fit: contain; display: block;">
+                </div>
+                <div class="featured-item"
+                    style="background-color: #fff; overflow: hidden; border: 1px solid #e7e7e7; border-radius: 20px 0 20px 0; height: 220px; display: flex; align-items: center; justify-content: center; transition: box-shadow 0.3s ease;">
+                    <img src="Assets/Featured/item4-img.jpg" alt="Featured Item 4"
+                        style="width: 70%; height: 70%; object-fit: contain; display: block;">
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer"
+            style="background-color: #2b2b2b; background-image: url('Assets/Art-Images/footer-pattern.png'); background-repeat: repeat; color: #fff; padding: 18px 0; margin-top: 40px; border-top: 1px solid #555;">
+            <div class="footer-content"
+                style="padding: 15px 0px; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+                <p class="footer-copy">&copy; 2024 Maine Community Bank Employee Store</p>
+                <ul class="footer-links"
+                    style="display: flex; justify-content: flex-end; gap: 18px; list-style: none; flex-wrap: nowrap;">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">My Account</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/superfish/1.7.10/js/superfish.min.js"></script>
+    <script>
+        $(function () {
+            $('#main-menu').superfish({
+                delay: 0,
+                animation: { opacity: 'show' },
+                speed: 150,
+                cssArrows: false
+            });
+
+            var $navbar = $('.navbar');
+            var $toggle = $('.nav-toggle');
+            var $menu = $('#main-menu');
+            var $dropdownLinks = $('#main-menu > li:has(ul) > a');
+
+            function isMobileNav() {
+                return window.matchMedia('(max-width: 768px)').matches;
+            }
+
+            function closeMobileNav() {
+                $navbar.removeClass('nav-open');
+                $toggle.attr('aria-expanded', 'false');
+                $menu.find('li').removeClass('is-subopen');
+            }
+
+            $toggle.on('click', function () {
+                var isOpen = $navbar.hasClass('nav-open');
+                $navbar.toggleClass('nav-open', !isOpen);
+                $toggle.attr('aria-expanded', String(!isOpen));
+            });
+
+            // Desktop: prevent click navigation for dropdown parent.
+            // Mobile: toggle submenu open/closed on tap.
+            $dropdownLinks.on('click', function (e) {
+                if (isMobileNav()) {
+                    e.preventDefault();
+                    $(this).parent('li').toggleClass('is-subopen');
+                } else {
+                    e.preventDefault();
+                }
+            });
+
+            $(window).on('resize', function () {
+                if (!isMobileNav()) {
+                    closeMobileNav();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
